@@ -1,5 +1,5 @@
 // 方眼ボウリング Service Worker
-const CACHE = 'bowl-v1.0.0';
+const CACHE = 'bowl-v1.1.0';
 const ASSETS = [
   './',
   './index.html',
