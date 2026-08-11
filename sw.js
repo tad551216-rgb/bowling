@@ -4,7 +4,7 @@
 // 方眼ボウリング Service Worker
 const TT_NS = 'tt:bowling:';
 const TT_OLD = 'bowl-v1.1.0';   /* 旧名。次の更新のときに消して構いません */
-const CACHE = TT_NS + 'v1.1.0';
+const CACHE = TT_NS + 'v1.2.0';
 const ASSETS = [
   './',
   './index.html',
