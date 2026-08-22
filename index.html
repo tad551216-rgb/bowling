@@ -233,12 +233,15 @@
     lane.right = lane.left + laneW;
     lane.top = 0;
     lane.bottom = H;
-    lane.deckY = H * 0.16;              // ピンデッキ（1番ピンの位置）
-    lane.foulY = H * 0.86;              // ボール初期位置
 
     pinGap = laneW / 7.2;               // ピン中心間隔
     pinR = pinGap * 0.26;
     ballR = pinR * 1.75;
+
+    // 4-3-2-1 の最奥列が画面上端からはみ出さない位置にデッキを置く
+    const deckMin = pinGap * 0.87 * 3 + pinR + 10;
+    lane.deckY = Math.max(H * 0.16, deckMin);   // ピンデッキ（1番ピンの位置）
+    lane.foulY = Math.max(H * 0.86, lane.deckY + pinGap * 4);  // ボール初期位置
 
     if (pins.length === 10) rescalePins(); else layoutPins(true);
     if (ball.state === 'aim') resetBallPos();
